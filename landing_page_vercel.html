@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>صفحة هبوط احترافية</title>
+  <meta name="description" content="صفحة هبوط بسيطة، احترافية، ومتوافقة مع النشر على Vercel." />
+  <style>
+    :root{
+      --bg1:#0f172a; /* dark blue */
+      --glass: rgba(255,255,255,0.06);
+      --accent: rgba(255,255,255,0.95);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+    /* animated gradient background */
+    .bg {
+      position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(120deg,var(--bg1) 0%, #0b1220 30%, #0a2a4a 60%);
+    }
+    .gradient-anim{
+      position:absolute;inset:-30% -20% auto -20%;height:160%;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(86,56,255,0.35), rgba(0,210,255,0.22), rgba(255,80,123,0.2), rgba(86,56,255,0.35));
+      filter: blur(80px) saturate(120%);
+      transform: rotate(0deg);
+      animation: spin 18s linear infinite;
+      mix-blend-mode: screen;
+      opacity:0.95;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* subtle moving shapes */
+    .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.6}
+    .b1{width:420px;height:420px;left:-8%;top:5%;background:radial-gradient(circle at 30% 30%, rgba(255,120,160,0.18), rgba(255,0,120,0.06));animation: floaty 7s ease-in-out infinite}
+    .b2{width:360px;height:360px;right:-6%;bottom:12%;background:radial-gradient(circle at 70% 70%, rgba(80,150,255,0.14), rgba(0,90,255,0.03));animation: floaty 8.5s ease-in-out infinite}
+    .b3{width:260px;height:260px;left:10%;bottom:-5%;background:radial-gradient(circle at 50% 50%, rgba(120,255,200,0.12), rgba(60,255,180,0.02));animation: floaty 9.5s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+    /* center container */
+    .center-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem}
+    .card{
+      width:min(980px,96%);backdrop-filter: blur(8px) saturate(120%);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:36px;display:flex;gap:28px;align-items:center;justify-content:space-between;box-shadow:0 10px 40px rgba(2,6,23,0.6)
+    }
+
+    .left{flex:1;min-width:0}
+    h1{margin:0 0 8px 0;font-size:clamp(1.4rem,3.8vw,2.4rem);color:var(--accent);line-height:1.05}
+    p.lead{margin:0 0 18px 0;color:rgba(255,255,255,0.75);font-size:clamp(0.95rem,1.7vw,1.05rem)}
+
+    .cta-area{display:flex;gap:14px;align-items:center}
+    .cta{
+      appearance:none;border:0;padding:14px 26px;border-radius:12px;font-weight:600;font-size:1.02rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all .18s ease;background:linear-gradient(90deg,#7c5cff,#4ab1ff);
+      color:white;box-shadow:0 8px 30px rgba(76,62,255,0.18);text-decoration:none
+    }
+    .cta:active{transform:translateY(1px)}
+    .cta.secondary{background:transparent;border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.9);padding:12px 18px}
+
+    /* right visual */
+    .visual{width:44%;min-width:260px;display:flex;align-items:center;justify-content:center}
+    .mock{width:220px;height:440px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));box-shadow:inset 0 1px 0 rgba(255,255,255,0.02), 0 18px 50px rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.85);font-weight:600}
+
+    /* centered button variant for single-button landing */
+    .center-cta-wrap{display:grid;place-items:center;margin-top:18px}
+    .hero-btn{padding:20px 34px;border-radius:999px;font-size:1.05rem;font-weight:700;border:0;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,0.45);transition:transform .14s ease, box-shadow .14s ease}
+    .hero-btn:focus{outline:3px solid rgba(74,177,255,0.22);outline-offset:4px}
+    .hero-btn:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(74,177,255,0.14)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{flex-direction:column;gap:20px;padding:28px}
+      .visual{width:100%}
+      .mock{width:160px;height:320px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="gradient-anim"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <main class="center-wrap">
+    <section class="card" role="region" aria-labelledby="headline">
+      <div class="left">
+        <h1 id="headline">حل سريع لإطلاق حملتك — صفحة هبوط احترافية</h1>
+        <p class="lead">اِجذب الزوار بتصميم نظيف ومركز على التحويل. يمكنك تعديل النص والروابط لتناسب عرضك أو حملتك التسويقية.</p>
+
+        <!-- Middle big button suitable for single-CTA landing pages -->
+        <div class="center-cta-wrap" aria-hidden="false">
+          <button class="hero-btn" id="main-cta" onclick="handleCTAClick()" aria-label="انقر للمتابعة">ابدأ الآن — تفعيل العرض</button>
+        </div>
+
+        <div style="margin-top:14px;color:rgba(255,255,255,0.68);font-size:0.9rem">أو جرّب الروابط التالية: <a href="#" style="color:#cfe9ff;text-decoration:underline">مزيد من المعلومات</a></div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="mock">معاينة الواجهة</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Example click handler — swap this for your tracker or redirect
+    function handleCTAClick(){
+      // Example: track then redirect
+      try{
+        // if you use a tracker, call it here (e.g., fetch to your endpoint)
+        // fetch('/api/track?event=cta_click');
+      }catch(e){/* ignore */}
+      // Gentle animation feedback
+      const btn = document.getElementById('main-cta');
+      btn.disabled = true;
+      btn.style.transform = 'scale(.98)';
+      setTimeout(()=>{ btn.style.transform = ''; btn.disabled = false }, 600);
+      // Example redirect (change to your target)
+      https://www.revenuecpmgate.com/unhi1tep?key=fd6acc290eafa933c36a46c30436462e';
+    }
+
+    // Accessibility: keyboard 'Enter' triggers button
+    document.addEventListener('keydown', (e)=>{
+      if((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body){
+        document.getElementById('main-cta').focus();
+      }
+    });
+  </script>
+</body>
+</html>
